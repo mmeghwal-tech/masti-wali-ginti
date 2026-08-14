@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>मस्ती वाली गिनती 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#fff7d6,#dff7ff);text-align:center;color:#263238}
+.box{max-width:700px;margin:auto;padding:18px 12px}
+h1{font-size:32px;color:#e67e22;margin:8px}.sub{font-size:18px}
+.card{background:white;border-radius:24px;padding:18px;box-shadow:0 6px 18px #0002;margin-top:12px}
+#items{font-size:44px;line-height:1.45;min-height:170px;word-break:break-word}
+button{font-size:24px;padding:13px 20px;margin:7px;border:0;border-radius:16px;background:#ffd166;box-shadow:0 4px 0 #d6a900;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:none}
+#msg{font-size:23px;min-height:38px;font-weight:bold;margin:8px}
+#score{font-size:20px;font-weight:bold}
+.small{font-size:15px;color:#666}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎮 मस्ती वाली गिनती</h1>
+<div class="sub">🍎 फल और 🐶 जानवर गिनना सीखो</div>
+<div class="card">
+<div id="score">⭐ अंक: 0 | 🏆 सवाल: 0</div>
+<h2 id="question">कितने हैं?</h2>
+<div id="items"></div>
+<div id="answers"></div>
+<div id="msg"></div>
+<button onclick="newRound()">➡️ अगला सवाल</button>
+<div class="small">1 से 20 तक • हिंदी आवाज़</div>
+</div>
+</div>
+<script>
+let score=0, rounds=0, correct=0;
+const sets=[['🍎','सेब'],['🍌','केले'],['🍊','संतरे'],['🐶','कुत्ते'],['🐱','बिल्लियाँ'],['🐮','गाय'],['🐥','चूजे']];
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.82;speechSynthesis.speak(u)}}
+function newRound(){
+  correct=Math.floor(Math.random()*20)+1;
+  let [emoji,name]=sets[Math.floor(Math.random()*sets.length)];
+  document.getElementById('question').textContent='कितने '+name+' हैं?';
+  document.getElementById('items').textContent=emoji.repeat(correct);
+  document.getElementById('msg').textContent='';
+  let a=document.getElementById('answers');a.innerHTML='';
+  let nums=[correct];
+  while(nums.length<3){let n=Math.floor(Math.random()*20)+1;if(!nums.includes(n))nums.push(n)}
+  nums.sort(()=>Math.random()-.5);
+  nums.forEach(n=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>answer(n);a.appendChild(b)});
+  speak('कितने '+name+' हैं?');
+}
+function answer(n){
+  let m=document.getElementById('msg');
+  if(n===correct){
+    score++;rounds++;
+    m.textContent='🎉 शाबाश! बिल्कुल सही!';
+    speak('शाबाश! बिल्कुल सही!');
+  }else{
+    rounds++;
+    m.textContent='😊 कोई बात नहीं, फिर से कोशिश करो!';
+    speak('कोई बात नहीं, फिर से कोशिश करो!');
+  }
+  document.getElementById('score').textContent='⭐ अंक: '+score+' | 🏆 सवाल: '+rounds;
+}
+newRound();
+</script>
+</body>
+</html>
